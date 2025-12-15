@@ -1,0 +1,17 @@
+# Byte-compiled files
+__pycache__/
+*.pyc
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.venv/
+
+# OS junk
+.DS_Store
+
+# Generated output (keep the folder, ignore the images)
+plots/*.png
+!plots/.gitkeep
