@@ -14,3 +14,15 @@ def metropolis_step(spins, T, N=None):
     if E <= 0 or np.random.rand() < np.exp(-E / T):
         spins[x, y] *= -1
     return spins
+
+
+def run_simulation(spins, T, steps, N=None):
+    """Run `steps` Metropolis updates at temperature T and return the result.
+
+    This replaces the copy-pasted for-loops from the earlier scripts —
+    every script now calls this one function instead.
+    """
+    spins = spins.copy()
+    for _ in range(steps):
+        spins = metropolis_step(spins, T, N=N)
+    return spins

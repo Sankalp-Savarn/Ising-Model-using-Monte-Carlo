@@ -2,7 +2,7 @@
 import matplotlib.pyplot as plt
 
 from src.ising.grid import init_grid
-from src.ising.simulate import metropolis_step
+from src.ising.simulate import run_simulation
 
 if __name__ == "__main__":
     N = 50
@@ -12,9 +12,7 @@ if __name__ == "__main__":
 
     fig, axs = plt.subplots(2, 2, figsize=(10, 10))
     for ax, steps in zip(axs.flat, step_counts):
-        spins = base.copy()
-        for _ in range(steps):
-            spins = metropolis_step(spins, T, N=N)
+        spins = run_simulation(base, T, steps, N=N)
         ax.imshow(spins, cmap="binary")
         ax.set_title(f"{steps} steps")
 
