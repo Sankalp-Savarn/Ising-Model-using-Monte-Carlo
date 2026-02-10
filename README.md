@@ -4,6 +4,8 @@ A small Monte Carlo simulation of the 2D Ising model: a grid of spins
 (+1 / -1) that settles into ordered or disordered patterns depending
 on temperature, simulated with the Metropolis algorithm.
 
+Status: ✅ complete (v1.0).
+
 ## Project overview
 
 This project simulates how spins behave on a grid at different
@@ -55,3 +57,9 @@ walkthrough with explanations.
 Near T ≈ 2 the system undergoes a phase transition: below it, spins
 lock into large ordered domains; above it, the grid is essentially
 random noise. Full notes in [`docs/observations.md`](docs/observations.md).
+
+## Running tests
+
+```bash
+python -m tests.test_energy
+```
